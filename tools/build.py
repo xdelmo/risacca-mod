@@ -70,6 +70,18 @@ def build(dst, root=ROOT):
     return dst
 
 
+def content_errors(root=ROOT):
+    items = ET.parse(Path(root) / "content" / "items.xml").getroot()
+    names = {e.get("name") for e in items}
+    gfx = Path(root) / "resources" / items.get("gfxroot")
+    wrong = [e.get("Name") for e in ET.parse(Path(root) / "content" / "itempools.xml").iter("Item") if e.get("Name") not in names]
+    for e in items:
+        sub = "trinkets" if e.tag == "trinket" else "collectibles"
+        if not (gfx / sub / e.get("gfx")).is_file():
+            wrong.append(sub + "/" + e.get("gfx"))
+    return wrong
+
+
 def readme_errors(text, order=ORDER):
     names = order["collectible"] + order["trinket"]
     wrong = [n for n in names if "**" + n + "**" not in text]
@@ -80,6 +92,14 @@ def readme_errors(text, order=ORDER):
 
 def selftest():
     assert order_errors(item_order((ROOT / "content" / "items.xml").read_text(encoding="utf-8"))) == []
+    assert content_errors() == [], content_errors()
+    with tempfile.TemporaryDirectory() as d:
+        shutil.copytree(ROOT / "content", Path(d) / "content")
+        shutil.copytree(ROOT / "resources", Path(d) / "resources")
+        pools = Path(d) / "content" / "itempools.xml"
+        pools.write_text(pools.read_text(encoding="utf-8").replace('"Fermi Tutti"', '"Fermi Tutto"'), encoding="utf-8")
+        (Path(d) / "resources" / "gfx" / "items" / "trinkets" / "win_streak.png").unlink()
+        assert content_errors(d) == ["Fermi Tutto", "Fermi Tutto", "trinkets/win_streak.png"], content_errors(d)
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert readme_errors(readme) == [], readme_errors(readme)
     assert readme_errors(readme.replace("**Win Streak**", "Win Streak")) == ["Win Streak"]
