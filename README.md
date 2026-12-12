@@ -86,13 +86,14 @@ Le prove in gioco ancora da fare sono in [docs/da-fare-su-windows.md](docs/da-fa
 Servono Lua (il codice è compatibile con 5.3) e Python 3 con Pillow. Lancia i comandi dalla root della repo:
 
 ```bash
+luac -p main.lua logic.lua tests/*.lua   # sintassi
 lua tests/test_logic.lua   # test della logica
 lua tests/smoke.lua        # test di main.lua con un'API Isaac finta
 python3 tools/build.py     # crea dist/risacca-mod.zip
 bash tools/privacy.sh      # la repo è pubblica: niente dati privati
 ```
 
-Gli script Python in `tools/` hanno un controllo interno: `python3 tools/<nome>.py --selftest` (`rename`, `sprites`, `leggibilita`, `tormentoni`, `build`). La CI su GitHub lancia tutto con Lua 5.3, la versione del gioco.
+Gli script Python in `tools/` hanno un controllo interno: `python3 tools/<nome>.py --selftest` (`rename`, `sprites`, `leggibilita`, `tormentoni`, `build`). La CI su GitHub lancia tutto con Lua 5.3, la versione del gioco. Controlla anche che i PNG in `resources/` siano quelli generati da `python3 tools/sprites.py`: dopo una modifica alle griglie vanno committati anche i PNG rigenerati.
 
 Per rigenerare le rinomine:
 1. Estrai `items.xml`, `pocketitems.xml`, `info_display.xml` e `stringtable.sta` con il ResourceExtractor del gioco.
