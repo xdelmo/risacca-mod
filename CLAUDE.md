@@ -11,7 +11,7 @@ Il design è in `docs/superpowers/specs/2026-11-01-risacca-mod-design.md`, il pi
 Lancia tutto dalla root della repo: i path in `dofile`/`include` sono relativi.
 
 ```bash
-luac -p main.lua logic.lua            # controllo sintassi
+luac -p main.lua logic.lua tests/*.lua # controllo sintassi
 lua tests/test_logic.lua              # unit test della logica pura → "OK"
 lua tests/smoke.lua                   # main.lua con un'API Isaac finta → "SMOKE OK"
 python3 tools/rename.py --selftest    # rinomine degli oggetti vanilla
