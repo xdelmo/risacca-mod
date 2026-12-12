@@ -26,7 +26,7 @@ python3 tools/tormentoni.py           # rigenera docs/trascrizioni/tormentoni.md
 bash tools/privacy.sh                 # la repo è pubblica: niente dati privati in file e cronologia → "PRIVACY OK"
 ```
 
-Non c'è un test runner. I test sono script con `assert`: per provarne uno basta lanciare il file. La GitHub Action in `.github/workflows/test.yml` li lancia tutti, con Lua 5.3, insieme a `tools/privacy.sh`, sulle PR, sui push su `main` e `devel` e a mano (`workflow_dispatch`); un run superato da uno nuovo sullo stesso ref viene cancellato. Se cambiano solo docs (`*.md` in radice, `LICENSE`, `.md`/`.png` in `docs/`, `.agents/skills.json`, `.md` e `LICENSE` in `.claude/`, template delle issue) gira solo `tools/privacy.sh`: un file nuovo che i test leggono va tenuto fuori da quella lista nel passo `changes`. Sul PC Windows `lua` e Pillow non sono installati: i test Lua si possono lanciare con il Lua 5.3 del pacchetto Python `lupa`.
+Non c'è un test runner. I test sono script con `assert`: per provarne uno basta lanciare il file. La GitHub Action in `.github/workflows/test.yml` li lancia tutti, con Lua 5.3, insieme a `tools/privacy.sh` (prima controllato con `shellcheck`), sulle PR, sui push su `main` e `devel` e a mano (`workflow_dispatch`); un run superato da uno nuovo sullo stesso ref viene cancellato. Se cambiano solo docs (`*.md` in radice, `LICENSE`, `.md`/`.png` in `docs/`, `.agents/skills.json`, `.md` e `LICENSE` in `.claude/`, template delle issue) gira solo `tools/privacy.sh`: un file nuovo che i test leggono va tenuto fuori da quella lista nel passo `changes`. Sul PC Windows `lua` e Pillow non sono installati: i test Lua si possono lanciare con il Lua 5.3 del pacchetto Python `lupa`.
 
 ## Architettura
 
