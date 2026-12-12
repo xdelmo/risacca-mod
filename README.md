@@ -1,8 +1,14 @@
 # Risacca Mod
 
-Mod per **The Binding of Isaac: Repentance** dedicata a [Risacca](https://www.youtube.com/@Risaacca).
+[![test](https://github.com/xdelmo/risacca-mod/actions/workflows/test.yml/badge.svg)](https://github.com/xdelmo/risacca-mod/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/xdelmo/risacca-mod)](https://github.com/xdelmo/risacca-mod/releases/latest)
+[![licenza](https://img.shields.io/github/license/xdelmo/risacca-mod)](LICENSE)
 
-![preview](docs/preview.png)
+Mod per **The Binding of Isaac: Repentance** dedicata a [Risacca](https://www.youtube.com/@Risaacca): i suoi tormentoni compaiono a schermo durante la run, ci sono 16 oggetti nuovi e gli oggetti del gioco prendono nomi alla Risacca.
+
+![Le icone dei 16 oggetti nuovi della mod, in stile Repentance](docs/preview.png)
+
+Per provarla scarica `risacca-mod.zip` dall'[ultima release](https://github.com/xdelmo/risacca-mod/releases/latest) e segui l'[installazione](#installazione).
 
 ## Cosa fa
 
@@ -32,7 +38,7 @@ Mod per **The Binding of Isaac: Repentance** dedicata a [Risacca](https://www.yo
 - **Potrebbe Stare Qua** (passivo): a ogni nuovo piano mostra le stanze segrete sulla mappa e dà 2 bombe. Scritta alla prima visita di una stanza segreta: *Potrebbe stare qua!*.
 - **Il Miracolo di San Gennaruzzo** (passivo, nelle stanze dell'angelo): +25% di probabilità di una stanza dell'angelo a ogni nuovo piano e un cuore eterno alla prima visita di ognuna, con la scritta *Il miracolo di San Gennaruzzo!*.
 - **Che Fai, Te Ne Privi?** (trinket): 25% di probabilità di un pickup in più quando finisci una stanza, con la scritta *Che fai? Te ne privi?*.
-- **Tacchinardi** (+1 contenitore cuore), **Tacchinibus** (+2 cuori anima) e **Il Tacchino della Domenica** (cura tutti i cuori), passivi nelle stanze del boss. Con tutti e tre scatta la **trasformazione Tacchino**: +1 danno, -0.1 velocità la scritta *SEI UN TACCHINO!* e il verso del tacchino ([Turkey Gobble](https://soundbible.com/1737-Turkey-Gobble.html) di bod, pubblico dominio).
+- **Tacchinardi** (+1 contenitore cuore), **Tacchinibus** (+2 cuori anima) e **Il Tacchino della Domenica** (cura tutti i cuori), passivi nelle stanze del boss. Con tutti e tre scatta la **trasformazione Tacchino**: +1 danno, -0.1 velocità, la scritta *SEI UN TACCHINO!* e il verso del tacchino ([Turkey Gobble](https://soundbible.com/1737-Turkey-Gobble.html) di bod, pubblico dominio).
 - **Sono un Idiota** e **Fermi Tutti** (passivi, qualità 0): non fanno niente. Quando li raccogli compaiono *Sono un idiota!* e *Fermi tutti!*.
 
 Con [External Item Descriptions](https://steamcommunity.com/sharedfiles/filedetails/?id=836319872) attiva, gli oggetti mostrano anche la loro descrizione in italiano. Il riquadro Item Info del menu di pausa li mostra comunque come "Unknown": è un limite dell'API del gioco.
@@ -83,10 +89,13 @@ Servono Lua (il codice è compatibile con 5.3) e Python 3 con Pillow. Lancia i c
 lua tests/test_logic.lua   # test della logica
 lua tests/smoke.lua        # test di main.lua con un'API Isaac finta
 python3 tools/build.py     # crea dist/risacca-mod.zip
+bash tools/privacy.sh      # la repo è pubblica: niente dati privati
 ```
 
+Gli script Python in `tools/` hanno un controllo interno: `python3 tools/<nome>.py --selftest` (`rename`, `sprites`, `leggibilita`, `tormentoni`, `build`). La CI su GitHub lancia tutto con Lua 5.3, la versione del gioco.
+
 Per rigenerare le rinomine:
-1. Estrai `items.xml`, `pocketitems.xml` e `stringtable.sta` con il ResourceExtractor del gioco.
+1. Estrai `items.xml`, `pocketitems.xml`, `info_display.xml` e `stringtable.sta` con il ResourceExtractor del gioco.
 2. Mettili in `extracted/`.
 3. Lancia `python3 tools/rename.py extracted`.
 
