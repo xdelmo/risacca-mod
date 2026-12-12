@@ -70,8 +70,20 @@ def build(dst, root=ROOT):
     return dst
 
 
+def readme_errors(text, order=ORDER):
+    names = order["collectible"] + order["trinket"]
+    wrong = [n for n in names if "**" + n + "**" not in text]
+    if str(len(names)) + " oggetti nuovi" not in text:
+        wrong.append(str(len(names)) + " oggetti nuovi")
+    return wrong
+
+
 def selftest():
     assert order_errors(item_order((ROOT / "content" / "items.xml").read_text(encoding="utf-8"))) == []
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert readme_errors(readme) == [], readme_errors(readme)
+    assert readme_errors(readme.replace("**Win Streak**", "Win Streak")) == ["Win Streak"]
+    assert readme_errors(readme.replace("16 oggetti nuovi", "15 oggetti nuovi")) == ["16 oggetti nuovi"]
     swapped = {"collectible": ORDER["collectible"][1::-1] + ORDER["collectible"][2:], "trinket": ORDER["trinket"]}
     assert order_errors(swapped) == ["collectible"]
     assert order_errors({"collectible": ORDER["collectible"], "trinket": ORDER["trinket"][:-1]}) == ["trinket"]
