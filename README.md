@@ -17,7 +17,6 @@ Mod per **The Binding of Isaac: Repentance** dedicata a [Risacca](https://www.yo
 | Resti a mezzo cuore | *C'ho l'ansia* |
 | Compare The Beast / Mega Satan | *IL BEASTY BOY* / *MEGA STANLEY KUBRICK* |
 | Boss finale sconfitto | *Un bacione grande*, poi *dal vostro Risacca* |
-| Morte | *Beduins* |
 | Boss ancora vivo dopo 60 secondi nella stanza | *Non muore!* |
 
 ### Oggetti nuovi
