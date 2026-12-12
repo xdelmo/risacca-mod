@@ -74,3 +74,17 @@ Non c'è un test runner. I test sono script con `assert`: per provarne uno basta
 ## Prove in gioco
 
 Come pilotare il gioco aperto (console, tasti, screenshot) e gli script in `tools/gioco/`: `docs/testare-in-gioco.md`.
+
+## Agent skills
+
+### Issue tracker
+
+Le issue stanno nelle GitHub Issues di `xdelmo/risacca-mod`, tramite `gh`. Vedi `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Le cinque etichette predefinite: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Vedi `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Un solo contesto: `GLOSSARY.md` e `docs/adr/` alla radice. Vedi `docs/agents/domain.md`.
