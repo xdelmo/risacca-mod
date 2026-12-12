@@ -158,6 +158,8 @@ python3 tools/sprites.py
 # 4. Apri docs/preview.png per controllare il risultato a 8x affiancato
 ```
 
+Griglia e PNG rigenerati vanno nello stesso commit: la CI rilancia `tools/sprites.py` e fallisce se i pixel di un PNG in `resources/` o di `docs/preview.png` non sono quelli generati dalle griglie. Confronta i pixel e non i byte, perché Pillow su Ubuntu comprime in modo diverso da quello del Mac.
+
 ---
 
 ## 9. Tavola di Riferimento Visivo Ufficiale
