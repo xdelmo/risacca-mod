@@ -1,6 +1,14 @@
 name: test
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -8,18 +16,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # tools/privacy.sh controlla tutta la cronologia
+          fetch-depth: 0
       - run: bash tools/privacy.sh
-      - uses: actions/setup-python@v5
+      - id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          case "$EVENT" in
+            pull_request) files=$(git diff --name-only "$BASE_SHA...HEAD") || files= ;;
+            push) files=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null) || files= ;;
+            *) files= ;;
+          esac
+          code=true
+          if [ -n "$files" ] && ! printf '%s\n' "$files" | grep -Evq '^([^/]+\.md|LICENSE|docs/.*\.(md|png)|\.agents/.*(\.md|LICENSE)|\.claude/.*\.md|\.github/ISSUE_TEMPLATE/.*)$'; then
+            code=false
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          printf 'code=%s\n%s\n' "$code" "$files"
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Lua 5.3: la stessa versione del gioco
-      - run: sudo apt-get update && sudo apt-get install -y lua5.3
-      - run: pip install Pillow
-      - run: luac5.3 -p main.lua logic.lua
-      - run: lua5.3 tests/test_logic.lua
-      - run: lua5.3 tests/smoke.lua
-      - run: |
+      - if: steps.changes.outputs.code == 'true'
+        run: sudo apt-get install -y --no-install-recommends lua5.3 || { sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.3; }
+      - if: steps.changes.outputs.code == 'true'
+        run: pip install Pillow
+      - if: steps.changes.outputs.code == 'true'
+        run: |
+          luac5.3 -p main.lua logic.lua
+          lua5.3 tests/test_logic.lua
+          lua5.3 tests/smoke.lua
           for t in rename sprites leggibilita tormentoni build; do
             python3 tools/$t.py --selftest
           done
