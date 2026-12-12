@@ -93,7 +93,7 @@ Per rigenerare le rinomine:
 
 Va rifatto a ogni patch del gioco, aggiornando `GAME_VERSION` e `VANILLA_COUNTS` in `tools/build.py`. La versione è nel `log.txt` del gioco.
 
-Le immagini degli oggetti devono essere in pieno stile The Binding of Isaac: Repentance+. Si generano da griglie di caratteri con `python3 tools/sprites.py`, e per disegnarle si usano le skill in `.agents/skills/`.
+Le immagini degli oggetti devono essere in pieno stile The Binding of Isaac: Repentance+. Si generano da griglie di caratteri con `python3 tools/sprites.py`, e per disegnarle si usano le skill in `.claude/skills/`.
 
 I dettagli sull'architettura sono in [CLAUDE.md](CLAUDE.md).
 
@@ -103,4 +103,4 @@ Mod creata da [xdelmo](https://github.com/xdelmo).
 
 ## Licenza
 
-Il codice e la grafica degli oggetti della mod sono originali e rilasciati con licenza [MIT](LICENSE). Nomi, tormentoni e personaggio appartengono a Risacca. The Binding of Isaac è di Edmund McMillen e Nicalis. Le skill in `.agents/skills/` vengono da [omer-metin/skills-for-antigravity](https://github.com/omer-metin/skills-for-antigravity), con licenza [Apache 2.0](.agents/skills/LICENSE).
+Il codice e la grafica degli oggetti della mod sono originali e rilasciati con licenza [MIT](LICENSE). Nomi, tormentoni e personaggio appartengono a Risacca. The Binding of Isaac è di Edmund McMillen e Nicalis. Le skill in `.claude/skills/` vengono da [omer-metin/skills-for-antigravity](https://github.com/omer-metin/skills-for-antigravity), con licenza [Apache 2.0](.claude/skills/LICENSE).

@@ -2,7 +2,7 @@ name: test
 
 on:
   push:
-    branches: [main]
+    branches: [main, devel]
   pull_request:
   workflow_dispatch:
 
@@ -30,7 +30,7 @@ jobs:
             *) files= ;;
           esac
           code=true
-          if [ -n "$files" ] && ! printf '%s\n' "$files" | grep -Evq '^([^/]+\.md|LICENSE|docs/.*\.(md|png)|\.agents/.*(\.md|LICENSE)|\.claude/.*\.md|\.github/ISSUE_TEMPLATE/.*)$'; then
+          if [ -n "$files" ] && ! printf '%s\n' "$files" | grep -Evq '^([^/]+\.md|LICENSE|docs/.*\.(md|png)|\.agents/skills\.json|\.claude/.*(\.md|LICENSE)|\.github/ISSUE_TEMPLATE/.*)$'; then
             code=false
           fi
           echo "code=$code" >> "$GITHUB_OUTPUT"
