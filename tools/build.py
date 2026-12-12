@@ -2,6 +2,7 @@
 import shutil
 import sys
 import tempfile
+import wave
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -82,6 +83,21 @@ def content_errors(root=ROOT):
     return wrong
 
 
+def sound_errors(root=ROOT):
+    sounds = ET.parse(Path(root) / "content" / "sounds.xml").getroot()
+    wrong = []
+    for e in sounds.iter("sample"):
+        f = Path(root) / "resources" / sounds.get("root") / e.get("path")
+        try:
+            with wave.open(str(f)) as w:
+                ok = w.getsampwidth() == 2
+        except (OSError, wave.Error, EOFError):
+            ok = False
+        if not ok:
+            wrong.append(e.get("path"))
+    return wrong
+
+
 def readme_errors(text, order=ORDER):
     names = order["collectible"] + order["trinket"]
     wrong = [n for n in names if "**" + n + "**" not in text]
@@ -100,6 +116,18 @@ def selftest():
         pools.write_text(pools.read_text(encoding="utf-8").replace('"Fermi Tutti"', '"Fermi Tutto"'), encoding="utf-8")
         (Path(d) / "resources" / "gfx" / "items" / "trinkets" / "win_streak.png").unlink()
         assert content_errors(d) == ["Fermi Tutto", "Fermi Tutto", "trinkets/win_streak.png"], content_errors(d)
+    assert sound_errors() == [], sound_errors()
+    with tempfile.TemporaryDirectory() as d:
+        shutil.copytree(ROOT / "content", Path(d) / "content")
+        (Path(d) / "resources" / "sfx").mkdir(parents=True)
+        with wave.open(str(Path(d) / "resources" / "sfx" / "tacchino.wav"), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(1)
+            w.setframerate(8000)
+            w.writeframes(b"\x80" * 8)
+        assert sound_errors(d) == ["tacchino.wav"], sound_errors(d)
+        (Path(d) / "resources" / "sfx" / "tacchino.wav").unlink()
+        assert sound_errors(d) == ["tacchino.wav"], sound_errors(d)
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert readme_errors(readme) == [], readme_errors(readme)
     assert readme_errors(readme.replace("**Win Streak**", "Win Streak")) == ["Win Streak"]
