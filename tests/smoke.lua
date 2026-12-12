@@ -70,16 +70,22 @@ local ids = {
   ["Tacchinardi"] = 743, ["Tacchinibus"] = 744, ["Il Tacchino della Domenica"] = 745,
   ["Sono un Idiota"] = 741, ["Fermi Tutti"] = 742,
 }
+local xml = assert(io.open("content/items.xml")):read("a")
+local names = {}
+for n in xml:gmatch('<%a+ name="([^"]+)"') do names[n] = true end
+for n in pairs(names) do assert(ids[n], "id finto mancante in smoke.lua: " .. n) end
+for n in pairs(ids) do assert(names[n], "oggetto assente da content/items.xml: " .. n) end
+local function idByName(n) return assert(ids[n], "nome sconosciuto: " .. n) end
 local spawned, lastSpawn = 0, nil
 local roomEntities = {}
 local debugLogs = {}
 Isaac = {
-  GetItemIdByName = function(n) return ids[n] or -1 end,
+  GetItemIdByName = idByName,
   GetSoundIdByName = function(n) return n == "Risacca Tacchino" and 900 or -1 end,
   GetCostumeIdByPath = function(p)
     return ({ ["gfx/characters/tacchino.anm2"] = 901, ["gfx/characters/cono.anm2"] = 902 })[p] or -1
   end,
-  GetTrinketIdByName = function(n) return ids[n] or -1 end,
+  GetTrinketIdByName = idByName,
   GetPlayer = function() return player end,
   Spawn = function(t, v, s) spawned = spawned + 1; lastSpawn = { t = t, v = v, s = s } end,
   GetFreeNearPosition = function(p) return p end,
